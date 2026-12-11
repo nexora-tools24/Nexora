@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexora Tools - All in One Tools</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090d18;color:#f4f6ff;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px 6%;display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #222b40;
+ position:sticky;top:0;background:#090d18;z-index:5;
+}
+.logo{font-size:25px;font-weight:800;color:#a78bfa}
+.logo span{color:white}
+nav a{color:#aeb8cc;text-decoration:none;margin-left:16px;font-size:14px}
+.hero{text-align:center;padding:65px 20px 35px}
+.hero h1{font-size:clamp(32px,7vw,54px);margin:0 0 15px}
+.gradient{background:linear-gradient(90deg,#8b5cf6,#38bdf8);
+-webkit-background-clip:text;color:transparent}
+.hero p{color:#9ba8bd;line-height:1.7}
+.search{
+ display:block;width:min(550px,90%);margin:25px auto;
+ padding:16px;border:1px solid #303a53;border-radius:12px;
+ background:#151d30;color:white;font-size:16px;outline:none;
+}
+.container{max-width:1100px;margin:auto;padding:20px}
+.section-title{font-size:23px;margin:30px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{
+ background:linear-gradient(145deg,#171f34,#101729);
+ border:1px solid #28344d;border-radius:15px;padding:22px;
+ cursor:pointer;transition:.2s;
+}
+.card:hover{transform:translateY(-4px);border-color:#8b5cf6}
+.icon{font-size:30px}
+.card h3{margin:15px 0 8px}
+.card p{font-size:13px;color:#9ba8bd;line-height:1.5}
+.tag{font-size:11px;color:#a78bfa}
+.panel{
+ display:none;background:#151d30;padding:22px;
+ border:1px solid #39445f;border-radius:15px;margin-top:25px;
+}
+.panel input,.panel textarea{
+ width:100%;padding:13px;margin:10px 0;
+ background:#090d18;color:white;border:1px solid #39445f;
+ border-radius:8px;font-size:15px;
+}
+.panel textarea{min-height:120px;resize:vertical}
+button{
+ background:linear-gradient(90deg,#7c3aed,#2563eb);
+ color:white;border:0;padding:12px 18px;border-radius:8px;
+ cursor:pointer;margin:5px 3px;font-size:14px;
+}
+.result{color:#a5b4fc;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{text-align:center;padding:35px;color:#8290a8;
+ border-top:1px solid #222b40;margin-top:50px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">NEXORA <span>TOOLS</span></div>
+ <nav><a href="#">Home</a><a href="#tools">Tools</a></nav>
+</header>
+
+<section class="hero">
+ <h1>Everything You Need.<br><span class="gradient">One Powerful Platform.</span></h1>
+ <p>Discover smart online tools to make your digital life easier.</p>
+ <input class="search" id="search" placeholder="Search for a tool..." oninput="filterTools()">
+</section>
+
+<main class="container" id="tools">
+ <h2 class="section-title">Explore Our Tools</h2>
+ <div class="grid" id="grid">
+
+ <div class="card" data-name="youtube transcript subtitles">
+ <div class="icon">📝</div><h3>YouTube Transcript</h3>
+ <p>Format and export transcripts from available captions.</p>
+ <span class="tag">TRANSCRIPT</span>
+ </div>
+
+ <div class="card" data-name="instagram video">
+ <div class="icon">📸</div><h3>Instagram Video</h3>
+ <p>Video tools for content you own or are authorized to download.</p>
+ <span class="tag">MEDIA TOOL</span>
+ </div>
+
+ <div class="card" data-name="youtube downloader video">
+ <div class="icon">▶️</div><h3>YouTube Video Tools</h3>
+ <p>Manage your own video files and authorized downloads.</p>
+ <span class="tag">VIDEO TOOL</span>
+ </div>
+
+ <div class="card" data-name="facebook video downloader">
+ <div class="icon">🌐</div><h3>Facebook Video Tools</h3>
+ <p>Tools for videos you own or can access with permission.</p>
+ <span class="tag">MEDIA TOOL</span>
+ </div>
+
+ <div class="card" data-name="text word counter">
+ <div class="icon">📄</div><h3>Word Counter</h3>
+ <p>Count words and characters instantly.</p>
+ <span class="tag">FREE TOOL</span>
+ </div>
+
+ <div class="card" data-name="case converter text">
+ <div class="icon">🔠</div><h3>Case Converter</h3>
+ <p>Convert text into uppercase or lowercase.</p>
+ <span class="tag">FREE TOOL</span>
+ </div>
+
+ <div class="card" data-name="image compressor">
+ <div class="icon">🖼️</div><h3>Image Compressor</h3>
+ <p>Compress your images directly in your browser.</p>
+ <span class="tag">FREE TOOL</span>
+ </div>
+
+ <div class="card" data-name="ai watermark image">
+ <div class="icon">✨</div><h3>AI Image Tools</h3>
+ <p>Image editing and metadata tools for your own creations.</p>
+ <span class="tag">IMAGE TOOL</span>
+ </div>
+
+ </div>
+
+ <section class="panel" id="panel">
+ <h2 id="toolTitle">Tool</h2>
+ <p id="toolDesc">Choose a tool.</p>
+ <div id="toolContent"></div>
+ <button onclick="closeTool()">Close Tool</button>
+ </section>
+</main>
+
+<footer>
+ <div class="logo">NEXORA TOOLS</div>
+ <p>Smart tools. Simple solutions.</p>
+ © 2026 Nexora Tools. All rights reserved.
+</footer>
+
+<script>
+const panel=document.getElementById("panel");
+const content=document.getElementById("toolContent");
+const title=document.getElementById("toolTitle");
+const desc=document.getElementById("toolDesc");
+
+function openTool(name){
+ panel.style.display="block";
+ content.innerHTML="";
+ title.textContent=name;
+
+ if(name==="Word Counter"){
+ desc.textContent="Enter text to count words and characters.";
+ content.innerHTML=`
+ <textarea id="txt" placeholder="Enter your text..." oninput="countText()"></textarea>
+ <p class="result" id="countResult">Words: 0 | Characters: 0</p>`;
+ }
+ else if(name==="Case Converter"){
+ desc.textContent="Convert your text instantly.";
+ content.innerHTML=`
+ <textarea id="txt" placeholder="Enter your text"></textarea>
+ <button onclick="convert('upper')">UPPERCASE</button>
+ <button onclick="convert('lower')">lowercase</button>
+ <button onclick="convert('title')">Title Case</button>
+ <button onclick="copyResult()">Copy</button>`;
+ }
+ else if(name==="Image Compressor"){
+ desc.textContent="Choose an image to compress in your browser.";
+ content.innerHTML=`
+ <input type="file" id="img" accept="image/*">
+ <button onclick="compressImage()">Compress Image</button>
+ <p class="result" id="imgResult"></p>
+ <a id="download" style="color:#a78bfa"></a>`;
+ }
+ else if(name==="YouTube Transcript"){
+ desc.textContent="Paste captions or an available transcript to format and export it.";
+ content.innerHTML=`
+ <textarea id="txt" placeholder="Paste your transcript here..."></textarea>
+ <button onclick="formatTranscript()">Format Transcript</button>
+ <button onclick="copyResult()">Copy</button>
+ <button onclick="downloadText()">Download TXT</button>`;
+ }
+ else{
+ desc.textContent="This tool needs additional backend or platform integration.";
+ content.innerHTML=`
+ <p class="result">Coming soon! We will add this feature in a future update. Use only content you own or are authorized to process.</p>`;
+ }
+ panel.scrollIntoView({behavior:"smooth"});
+}
+
+document.querySelectorAll(".card").forEach(card=>{
+ card.addEventListener("click",()=>openTool(card.querySelector("h3").textContent));
+});
+
+function closeTool(){panel.style.display="none"}
+
+function filterTools(){
+ let q=document.getElementById("search").value.toLowerCase();
+ document.querySelectorAll(".card").forEach(card=>{
+ card.classList.toggle("hidden",!card.dataset.name.includes(q));
+ });
+}
+
+function countText(){
+ let t=document.getElementById("txt").value;
+ document.getElementById("countResult").textContent=
+ "Words: "+(t.trim()?t.trim().split(/\s+/).length:0)+
+ " | Characters: "+t.length;
+}
+
+function convert(type){
+ let t=document.getElementById("txt");
+ if(type==="upper")t.value=t.value.toUpperCase();
+ if(type==="lower")t.value=t.value.toLowerCase();
+ if(type==="title")t.value=t.value.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+}
+
+function copyResult(){
+ let t=document.getElementById("txt");
+ if(t)navigator.clipboard.writeText(t.value).then(()=>alert("Copied!"));
+}
+
+function formatTranscript(){
+ let t=document.getElementById("txt");
+ t.value=t.value.replace(/\s+/g," ").trim();
+}
+
+function downloadText(){
+ let t=document.getElementById("txt");
+ let a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([t.value],{type:"text/plain"}));
+ a.download="nexora-transcript.txt";
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
+
+function compressImage(){
+ let file=document.getElementById("img").files[0];
+ if(!file){alert("Choose an image first");return}
+ let img=new Image();
+ img.onload=()=>{
+ let canvas=document.createElement("canvas");
+ let scale=Math.min(1,1600/Math.max(img.width,img.height));
+ canvas.width=img.width*scale;
+ canvas.height=img.height*scale;
+ canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+ canvas.toBlob(blob=>{
+ let url=URL.createObjectURL(blob);
+ let a=document.getElementById("download");
+ a.href=url;a.download="nexora-compressed.jpg";
+ a.textContent="Download compressed image";
+ document.getElementById("imgResult").textContent=
+ "Original: "+Math.round(file.size/1024)+" KB | Compressed: "+Math.round(blob.size/1024)+" KB";
+ },"image/jpeg",0.75);
+ URL.revokeObjectURL(img.src);
+ };
+ img.src=URL.createObjectURL(file);
+}
+</script>
+</body>
+</html>
