@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#080b14"><title>Facebook Video Tools | Nexora Tools</title><style>
+:root{--bg:#080b14;--panel:#101626;--panel2:#141d31;--line:rgba(164,177,211,.15);--muted:#9aa8c1;--white:#f6f7fb;--purple:#9b7cff;--blue:#56b8ff;--mint:#6ee7d2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,rgba(91,69,176,.22),transparent 42%),var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+header{height:76px;padding:0 clamp(20px,6vw,84px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(8,11,20,.82);backdrop-filter:blur(18px);position:sticky;top:0;z-index:20}
+.logo{font-size:23px;font-weight:850;letter-spacing:-1.1px;color:var(--white)}
+.logo b{color:var(--purple)}
+nav{display:flex;gap:28px;align-items:center}
+nav a{font-size:14px;color:#b7c1d4;transition:.2s}
+nav a:hover{color:white}
+.nav-cta{padding:10px 16px;border:1px solid var(--line);border-radius:999px}
+.hero{max-width:1000px;margin:auto;text-align:center;padding:94px 22px 74px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid rgba(155,124,255,.28);border-radius:999px;background:rgba(155,124,255,.08);color:#c6b5ff;font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.06;letter-spacing:-3.8px;margin:25px 0 20px;font-weight:850}
+.gradient{background:linear-gradient(100deg,#b49aff 5%,#7d9dff 52%,#55d5df 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:620px;margin:0 auto;color:var(--muted);font-size:clamp(16px,2vw,19px);line-height:1.75}
+.search-wrap{max-width:590px;margin:34px auto 0;position:relative}
+.search-wrap:before{content:"⌕";position:absolute;left:19px;top:7px;font-size:29px;color:#9ba9c2}
+.search{width:100%;height:60px;padding:0 20px 0 54px;border:1px solid rgba(164,177,211,.2);border-radius:16px;background:rgba(18,27,45,.82);color:white;font-size:16px;outline:none;box-shadow:0 16px 50px rgba(0,0,0,.2);transition:.2s}
+.search:focus{border-color:rgba(155,124,255,.7);box-shadow:0 0 0 4px rgba(155,124,255,.1)}
+.container{max-width:1160px;margin:auto;padding:0 24px 90px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:10px 0 24px}
+.kicker{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--purple);font-weight:800;margin-bottom:9px}
+.section-title{font-size:clamp(25px,3vw,34px);letter-spacing:-1.2px;margin:0}
+.section-note{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{position:relative;overflow:hidden;min-height:220px;padding:25px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(23,33,54,.94),rgba(13,19,33,.96));cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card-link{position:absolute;inset:0;z-index:5;border-radius:inherit}.card:before{content:"";position:absolute;width:170px;height:170px;right:-85px;top:-100px;border-radius:50%;background:rgba(142,112,255,.12);filter:blur(8px);transition:.3s}
+.card:hover{transform:translateY(-5px);border-color:rgba(155,124,255,.52);box-shadow:0 20px 45px rgba(0,0,0,.25)}
+.card:hover:before{transform:scale(1.45)}
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px;position:relative}
+.icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,rgba(155,124,255,.2),rgba(86,184,255,.1));border:1px solid rgba(155,124,255,.2);color:#bba8ff}.icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.arrow{color:#7e8ca7;font-size:20px;transition:.2s}
+.card:hover .arrow{color:#c6b5ff;transform:translate(3px,-3px)}
+.card h3{font-size:19px;letter-spacing:-.35px;margin:0 0 9px;position:relative}
+.card p{font-size:14px;line-height:1.65;color:var(--muted);margin:0 0 20px;position:relative}
+.tag{display:inline-flex;padding:6px 9px;border-radius:7px;background:rgba(155,124,255,.09);color:#bdaaff;font-size:10px;font-weight:800;letter-spacing:1px;position:relative}
+.hidden{display:none!important}
+.panel{display:none;margin-top:30px;padding:clamp(22px,4vw,34px);border:1px solid rgba(155,124,255,.3);border-radius:22px;background:linear-gradient(145deg,#141d31,#0e1524);box-shadow:0 22px 60px rgba(0,0,0,.25)}
+.panel h2{margin:0 0 8px;font-size:25px}
+.panel>p{color:var(--muted);margin:0 0 18px}
+.panel input,.panel textarea{width:100%;padding:15px;margin:10px 0;background:#090e19;color:white;border:1px solid var(--line);border-radius:12px;font:inherit}
+.panel textarea{min-height:150px;resize:vertical}
+button{background:linear-gradient(105deg,#8968f5,#4c8df4);color:white;border:0;padding:12px 18px;border-radius:11px;cursor:pointer;margin:5px 4px 5px 0;font-size:14px;font-weight:700;transition:.2s}
+button:hover{filter:brightness(1.12);transform:translateY(-1px)}
+button.secondary{background:#202b42;border:1px solid var(--line)}
+.result{color:#c7baff;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+#download{display:inline-block;color:#8dd9ff;margin-top:12px}
+footer{border-top:1px solid var(--line);text-align:center;padding:42px 20px 34px;color:#8491a9}
+footer .logo{font-size:20px;color:#b49aff}
+footer p{margin:10px 0 16px}
+footer small{font-size:12px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:76px}}
+@media(max-width:560px){header{height:66px;padding:0 18px}.logo{font-size:20px}nav{gap:15px}nav a{font-size:13px}.nav-cta{padding:8px 11px}.hero{padding:66px 19px 55px}h1{letter-spacing:-2.2px}.container{padding:0 17px 65px}.grid{grid-template-columns:1fr;gap:13px}.card{min-height:190px;padding:22px}.section-head{align-items:start;flex-direction:column;gap:7px}.section-note{margin:0}.panel{padding:21px}}
+
+.brand-youtube .icon{background:linear-gradient(145deg,rgba(255,45,65,.18),rgba(255,45,65,.07));border-color:rgba(255,65,85,.3);color:#ff5266}
+.brand-instagram .icon{background:linear-gradient(145deg,rgba(255,102,166,.18),rgba(155,124,255,.12));border-color:rgba(239,105,171,.32);color:#ff8ac4}
+.brand-facebook .icon{background:linear-gradient(145deg,rgba(66,133,244,.2),rgba(66,133,244,.07));border-color:rgba(66,133,244,.32);color:#76aaff}
+.brand-utility .icon{color:#bba8ff}
+.tool-page{display:none;max-width:900px;margin:24px auto 0;padding:clamp(22px,4vw,38px);border:1px solid rgba(155,124,255,.28);border-radius:22px;background:linear-gradient(145deg,rgba(23,33,54,.98),rgba(13,19,33,.98));box-shadow:0 24px 70px rgba(0,0,0,.28)}
+.tool-page.active{display:block}
+.tool-page-head{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.tool-page-head .icon{flex:none}
+.tool-page h2{font-size:clamp(24px,4vw,34px);letter-spacing:-1px;margin:0 0 6px}
+.tool-page .sub{color:var(--muted);margin:0;line-height:1.6}
+.back-link{display:inline-flex;align-items:center;gap:8px;background:#202b42;border:1px solid var(--line);padding:10px 14px;border-radius:10px;color:#d7dff0;font-size:13px;font-weight:700;margin-bottom:24px;cursor:pointer}
+.tool-page textarea,.tool-page input[type=file]{width:100%;padding:15px;margin:12px 0;background:#090e19;color:white;border:1px solid var(--line);border-radius:12px;font:inherit}
+.tool-page textarea{min-height:170px;resize:vertical}
+.tool-page .output{color:#c7baff;line-height:1.7;overflow-wrap:anywhere}
+.tool-page .note{padding:14px 16px;border-radius:12px;background:rgba(155,124,255,.08);border:1px solid rgba(155,124,255,.18);color:#c6cde0;font-size:13px;line-height:1.6;margin:15px 0}
+.tool-page .actions{display:flex;flex-wrap:wrap;gap:8px}
+
+</style></head><body><header><a class="logo" href="../index.html"><b>NEXORA</b> TOOLS</a><nav><a href="../index.html">Home</a><a class="nav-cta" href="../index.html#tools">Explore tools ↗</a></nav></header><main class="container" style="padding-top:48px"><section class="tool-page active" style="display:block;max-width:900px;margin:0 auto"><a class="back-link" href="../index.html">← Back to all tools</a><div class="tool-page-head"><div class="icon brand-facebook"><svg viewBox="0 0 24 24"><path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h2V1.5C17.3 1.3 16.2 1.2 15 1.2 11.5 1.2 10 3.3 10 6.5V9H7v4h3v8z" fill="currentColor" stroke="none"/></svg></div><div><h2>Facebook Video Tools</h2><p class="sub">Work with media you own or can access with permission.</p></div></div><div class="note"><strong>Coming soon</strong><br>This page has its own separate link. Feature integration will be added for permitted content and authorized workflows.</div></section></main><footer><div class="logo">NEXORA TOOLS</div><p>Smart tools. Better workflow.</p><small>© 2026 Nexora Tools. All rights reserved.</small></footer><script>function copyValue(v){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(()=>alert("Copied to clipboard")).catch(()=>fallbackCopy(v))}else fallbackCopy(v)}function fallbackCopy(v){const x=document.createElement("textarea");x.value=v;document.body.appendChild(x);x.select();document.execCommand("copy");x.remove();alert("Copied")}function downloadFile(v,n,t){const u=URL.createObjectURL(new Blob([v],{type:t})),a=document.createElement("a");a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}</script></body></html>
