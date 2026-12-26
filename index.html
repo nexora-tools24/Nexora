@@ -63,6 +63,24 @@ footer p{margin:10px 0 16px}
 footer small{font-size:12px}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:76px}}
 @media(max-width:560px){header{height:66px;padding:0 18px}.logo{font-size:20px}nav{gap:15px}nav a{font-size:13px}.nav-cta{padding:8px 11px}.hero{padding:66px 19px 55px}h1{letter-spacing:-2.2px}.container{padding:0 17px 65px}.grid{grid-template-columns:1fr;gap:13px}.card{min-height:190px;padding:22px}.section-head{align-items:start;flex-direction:column;gap:7px}.section-note{margin:0}.panel{padding:21px}}
+
+.brand-youtube .icon{background:linear-gradient(145deg,rgba(255,45,65,.18),rgba(255,45,65,.07));border-color:rgba(255,65,85,.3);color:#ff5266}
+.brand-instagram .icon{background:linear-gradient(145deg,rgba(255,102,166,.18),rgba(155,124,255,.12));border-color:rgba(239,105,171,.32);color:#ff8ac4}
+.brand-facebook .icon{background:linear-gradient(145deg,rgba(66,133,244,.2),rgba(66,133,244,.07));border-color:rgba(66,133,244,.32);color:#76aaff}
+.brand-utility .icon{color:#bba8ff}
+.tool-page{display:none;max-width:900px;margin:24px auto 0;padding:clamp(22px,4vw,38px);border:1px solid rgba(155,124,255,.28);border-radius:22px;background:linear-gradient(145deg,rgba(23,33,54,.98),rgba(13,19,33,.98));box-shadow:0 24px 70px rgba(0,0,0,.28)}
+.tool-page.active{display:block}
+.tool-page-head{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.tool-page-head .icon{flex:none}
+.tool-page h2{font-size:clamp(24px,4vw,34px);letter-spacing:-1px;margin:0 0 6px}
+.tool-page .sub{color:var(--muted);margin:0;line-height:1.6}
+.back-link{display:inline-flex;align-items:center;gap:8px;background:#202b42;border:1px solid var(--line);padding:10px 14px;border-radius:10px;color:#d7dff0;font-size:13px;font-weight:700;margin-bottom:24px;cursor:pointer}
+.tool-page textarea,.tool-page input[type=file]{width:100%;padding:15px;margin:12px 0;background:#090e19;color:white;border:1px solid var(--line);border-radius:12px;font:inherit}
+.tool-page textarea{min-height:170px;resize:vertical}
+.tool-page .output{color:#c7baff;line-height:1.7;overflow-wrap:anywhere}
+.tool-page .note{padding:14px 16px;border-radius:12px;background:rgba(155,124,255,.08);border:1px solid rgba(155,124,255,.18);color:#c6cde0;font-size:13px;line-height:1.6;margin:15px 0}
+.tool-page .actions{display:flex;flex-wrap:wrap;gap:8px}
+
 </style>
 </head>
 <body>
@@ -84,44 +102,47 @@ footer small{font-size:12px}
     <p class="section-note">Useful utilities. One simple place.</p>
   </div>
   <div class="grid" id="grid">
-    <div class="card" data-name="youtube transcript subtitles captions">
+    <div class="card" data-name="youtube transcript subtitles captions" data-tool="youtube-transcript">
       <div class="card-top"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg></div><span class="arrow">↗</span></div><h3>YouTube Transcript</h3>
       <p>Format and export transcripts from captions you can access.</p><span class="tag">TRANSCRIPT</span>
     </div>
-    <div class="card" data-name="instagram video">
+    <div class="card" data-name="instagram video" data-tool="instagram-video">
       <div class="card-top"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h-4l-2 3H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></svg></div><span class="arrow">↗</span></div><h3>Instagram Video</h3>
       <p>Video tools for content you own or are authorized to download.</p><span class="tag">MEDIA TOOL</span>
     </div>
-    <div class="card" data-name="youtube downloader video">
+    <div class="card" data-name="youtube downloader video" data-tool="youtube-video">
       <div class="card-top"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg></div><span class="arrow">↗</span></div><h3>YouTube Video Tools</h3>
       <p>Manage your own video files and authorized downloads.</p><span class="tag">VIDEO TOOL</span>
     </div>
-    <div class="card" data-name="facebook video downloader">
+    <div class="card" data-name="facebook video downloader" data-tool="facebook-video">
       <div class="card-top"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div><span class="arrow">↗</span></div><h3>Facebook Video Tools</h3>
       <p>Tools for videos you own or can access with permission.</p><span class="tag">MEDIA TOOL</span>
     </div>
-    <div class="card" data-name="text word counter">
+    <div class="card" data-name="text word counter" data-tool="word-counter">
       <div class="card-top"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div><span class="arrow">↗</span></div><h3>Word Counter</h3>
       <p>Count words and characters instantly as you type.</p><span class="tag">FREE TOOL</span>
     </div>
-    <div class="card" data-name="case converter text uppercase lowercase">
+    <div class="card" data-name="case converter text uppercase lowercase" data-tool="case-converter">
       <div class="card-top"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 9 5l5 14M6 14h6M14 19l3.5-9 3.5 9M15.5 16h4"/></svg></div><span class="arrow">↗</span></div><h3>Case Converter</h3>
       <p>Convert text to uppercase, lowercase or title case.</p><span class="tag">FREE TOOL</span>
     </div>
-    <div class="card" data-name="image compressor optimize">
+    <div class="card" data-name="image compressor optimize" data-tool="image-compressor">
       <div class="card-top"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div><span class="arrow">↗</span></div><h3>Image Compressor</h3>
       <p>Reduce image file size directly in your browser.</p><span class="tag">FREE TOOL</span>
     </div>
-    <div class="card" data-name="ai image tools metadata editing">
+    <div class="card" data-name="ai image tools metadata editing" data-tool="ai-image">
       <div class="card-top"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z"/></svg></div><span class="arrow">↗</span></div><h3>AI Image Tools</h3>
       <p>Image editing and metadata tools for your own creations.</p><span class="tag">IMAGE TOOL</span>
     </div>
   </div>
 
-  <section class="panel" id="panel">
-    <h2 id="toolTitle">Tool</h2><p id="toolDesc">Choose a tool.</p>
-    <div id="toolContent"></div>
-    <button class="secondary" onclick="closeTool()">Close tool</button>
+  <section class="tool-page" id="toolPage" aria-live="polite">
+    <button class="back-link" onclick="goHome()">← Back to all tools</button>
+    <div class="tool-page-head">
+      <div class="icon" id="pageIcon">✦</div>
+      <div><h2 id="pageTitle">Tool</h2><p class="sub" id="pageDesc"></p></div>
+    </div>
+    <div id="pageContent"></div>
   </section>
 </main>
 
@@ -132,57 +153,54 @@ footer small{font-size:12px}
 </footer>
 
 <script>
-const panel=document.getElementById("panel");
-const content=document.getElementById("toolContent");
-const title=document.getElementById("toolTitle");
-const desc=document.getElementById("toolDesc");
+const toolData={
+ "youtube-transcript":{title:"YouTube Transcript",desc:"Format and export captions or transcripts you already have access to.",kind:"transcript",icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg>'},
+ "instagram-video":{title:"Instagram Video Tools",desc:"A workspace for organizing and processing media you own or have permission to use.",kind:"coming",brand:"instagram",icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>'},
+ "youtube-video":{title:"YouTube Video Tools",desc:"Manage your own video files and authorized media workflows.",kind:"coming",brand:"youtube",icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg>'},
+ "facebook-video":{title:"Facebook Video Tools",desc:"A workspace for media you own or can access with permission.",kind:"coming",brand:"facebook",icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h2V1.5C17.3 1.3 16.2 1.2 15 1.2 11.5 1.2 10 3.3 10 6.5V9H7v4h3v8z" fill="currentColor" stroke="none"/></svg>'},
+ "word-counter":{title:"Word Counter",desc:"Count words, characters and paragraphs as you type.",kind:"words",icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg>'},
+ "case-converter":{title:"Case Converter",desc:"Convert text into uppercase, lowercase or title case.",kind:"case",icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 9 5l5 14M6 14h6M14 19l3.5-9 3.5 9M15.5 16h4"/></svg>'},
+ "image-compressor":{title:"Image Compressor",desc:"Compress an image locally in your browser and save the result.",kind:"image",icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>'},
+ "ai-image":{title:"AI Image Tools",desc:"A future workspace for image editing and metadata utilities.",kind:"coming",icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z"/></svg>'}
+};
+const homeHero=document.querySelector(".hero"),homeSection=document.querySelector("#tools");
+const page=document.getElementById("toolPage"),pageTitle=document.getElementById("pageTitle"),pageDesc=document.getElementById("pageDesc"),pageIcon=document.getElementById("pageIcon"),pageContent=document.getElementById("pageContent");
 
-function openTool(name){
- panel.style.display="block";content.innerHTML="";title.textContent=name;
- if(name==="Word Counter"){
-  desc.textContent="Enter or paste text to count words and characters.";
-  content.innerHTML=`<textarea id="txt" placeholder="Start typing or paste your text..." oninput="countText()"></textarea><p class="result" id="countResult">Words: 0 | Characters: 0</p>`;
- }else if(name==="Case Converter"){
-  desc.textContent="Convert your text instantly.";
-  content.innerHTML=`<textarea id="txt" placeholder="Enter your text..."></textarea><button onclick="convert('upper')">UPPERCASE</button><button onclick="convert('lower')">lowercase</button><button onclick="convert('title')">Title Case</button><button class="secondary" onclick="copyResult()">Copy text</button>`;
- }else if(name==="Image Compressor"){
-  desc.textContent="Choose an image to compress locally in your browser.";
-  content.innerHTML=`<input type="file" id="img" accept="image/*"><button onclick="compressImage()">Compress image</button><p class="result" id="imgResult"></p><a id="download"></a>`;
- }else if(name==="YouTube Transcript"){
-  desc.textContent="Paste captions or a transcript you can access, then format and export it.";
-  content.innerHTML=`<textarea id="txt" placeholder="Paste your transcript here..."></textarea><button onclick="formatTranscript()">Format transcript</button><button class="secondary" onclick="copyResult()">Copy</button><button class="secondary" onclick="downloadText()">Download TXT</button>`;
+function showTool(key,updateHash=true){
+ const data=toolData[key];if(!data)return;
+ pageTitle.textContent=data.title;pageDesc.textContent=data.desc;pageIcon.innerHTML=data.icon;
+ pageIcon.className="icon "+(data.brand==="youtube"?"brand-youtube":data.brand==="instagram"?"brand-instagram":data.brand==="facebook"?"brand-facebook":"brand-utility");
+ pageContent.innerHTML="";
+ if(data.kind==="words"){
+  pageContent.innerHTML=`<textarea id="toolText" placeholder="Paste or type your text here..." oninput="updateWordStats()"></textarea><p class="output" id="wordStats">Words: 0　 Characters: 0　 Characters (no spaces): 0　 Paragraphs: 0</p>`;
+ }else if(data.kind==="case"){
+  pageContent.innerHTML=`<textarea id="toolText" placeholder="Enter your text here..."></textarea><div class="actions"><button onclick="changeCase('upper')">UPPERCASE</button><button onclick="changeCase('lower')">lowercase</button><button onclick="changeCase('title')">Title Case</button><button class="secondary" onclick="copyToolText()">Copy text</button></div>`;
+ }else if(data.kind==="image"){
+  pageContent.innerHTML=`<input type="file" id="imageFile" accept="image/*"><div class="actions"><button onclick="compressImage()">Compress image</button></div><p class="output" id="imageStats"></p><a id="imageDownload"></a><p class="note">Images are processed in your browser; they are not uploaded to a server.</p>`;
+ }else if(data.kind==="transcript"){
+  pageContent.innerHTML=`<textarea id="toolText" placeholder="Paste captions or a transcript here..."></textarea><div class="actions"><button onclick="formatTranscript()">Format transcript</button><button class="secondary" onclick="copyToolText()">Copy</button><button class="secondary" onclick="downloadTranscript()">Download TXT</button></div><p class="note">This tool formats text you provide. It does not extract captions directly from YouTube.</p>`;
  }else{
-  desc.textContent="This tool needs additional backend or platform integration.";
-  content.innerHTML=`<p class="result">Coming soon! We will add this feature in a future update. Use only content you own or are authorized to process.</p>`;
+  pageContent.innerHTML=`<div class="note"><strong>Coming soon</strong><br>This page is ready for its dedicated feature. Integrations will be added for permitted content and authorized workflows only.</div>`;
  }
- panel.scrollIntoView({behavior:"smooth",block:"start"});
+ homeHero.style.display="none";homeSection.style.display="none";page.classList.add("active");
+ if(updateHash)location.hash=key;
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-document.querySelectorAll(".card").forEach(card=>card.addEventListener("click",()=>openTool(card.querySelector("h3").textContent)));
-function closeTool(){panel.style.display="none"}
+function goHome(){page.classList.remove("active");homeHero.style.display="";homeSection.style.display="";if(location.hash)history.pushState(null,"",location.pathname+location.search);window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".card").forEach(card=>{
+ const key=card.dataset.tool;
+ if(key){const d=toolData[key];card.classList.add(d.brand==="youtube"?"brand-youtube":d.brand==="instagram"?"brand-instagram":d.brand==="facebook"?"brand-facebook":"brand-utility");if(d.brand)card.querySelector(".icon").innerHTML=d.icon;}
+ card.addEventListener("click",()=>showTool(key));
+});
 function filterTools(){const q=document.getElementById("search").value.toLowerCase();document.querySelectorAll(".card").forEach(card=>card.classList.toggle("hidden",!card.dataset.name.includes(q)))}
-function countText(){const t=document.getElementById("txt").value;document.getElementById("countResult").textContent="Words: "+(t.trim()?t.trim().split(/\s+/).length:0)+" | Characters: "+t.length}
-function convert(type){const t=document.getElementById("txt");if(type==="upper")t.value=t.value.toUpperCase();if(type==="lower")t.value=t.value.toLowerCase();if(type==="title")t.value=t.value.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())}
-function copyResult(){const t=document.getElementById("txt");if(t&&navigator.clipboard)navigator.clipboard.writeText(t.value).then(()=>alert("Copied!")).catch(()=>alert("Copy is not available in this browser."))}
-function formatTranscript(){const t=document.getElementById("txt");t.value=t.value.replace(/\s+/g," ").trim()}
-function downloadText(){const t=document.getElementById("txt");const url=URL.createObjectURL(new Blob([t.value],{type:"text/plain"}));const a=document.createElement("a");a.href=url;a.download="nexora-transcript.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function compressImage(){
- const file=document.getElementById("img").files[0];if(!file){alert("Choose an image first");return}
- const sourceUrl=URL.createObjectURL(file),img=new Image();
- img.onload=()=>{
-  const canvas=document.createElement("canvas"),scale=Math.min(1,1600/Math.max(img.width,img.height));
-  canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
-  canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
-  canvas.toBlob(blob=>{
-   if(!blob){alert("Could not compress this image.");URL.revokeObjectURL(sourceUrl);return}
-   const url=URL.createObjectURL(blob),a=document.getElementById("download");
-   a.href=url;a.download="nexora-compressed.jpg";a.textContent="Download compressed image";
-   document.getElementById("imgResult").textContent="Original: "+Math.round(file.size/1024)+" KB | Compressed: "+Math.round(blob.size/1024)+" KB";
-   URL.revokeObjectURL(sourceUrl);
-  },"image/jpeg",.78);
- };
- img.onerror=()=>{URL.revokeObjectURL(sourceUrl);alert("Could not read this image.")};
- img.src=sourceUrl;
-}
+function updateWordStats(){const t=document.getElementById("toolText").value;const words=t.trim()?t.trim().split(/\s+/).length:0;const paras=t.trim()?t.trim().split(/\n\s*\n/).length:0;document.getElementById("wordStats").textContent=`Words: ${words}　 Characters: ${t.length}　 Characters (no spaces): ${t.replace(/\s/g,"").length}　 Paragraphs: ${paras}`}
+function changeCase(type){const t=document.getElementById("toolText");if(type==="upper")t.value=t.value.toUpperCase();if(type==="lower")t.value=t.value.toLowerCase();if(type==="title")t.value=t.value.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())}
+async function copyToolText(){const t=document.getElementById("toolText");if(!t)return;try{await navigator.clipboard.writeText(t.value);alert("Copied to clipboard")}catch(e){t.select();document.execCommand("copy");alert("Copied")}}
+function formatTranscript(){const t=document.getElementById("toolText");t.value=t.value.replace(/[ \t]+/g," ").replace(/\n{3,}/g,"\n\n").trim()}
+function downloadTranscript(){const t=document.getElementById("toolText");const url=URL.createObjectURL(new Blob([t.value],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="nexora-transcript.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function compressImage(){const file=document.getElementById("imageFile").files[0];if(!file){alert("Choose an image first");return}const source=URL.createObjectURL(file),img=new Image();img.onload=()=>{const canvas=document.createElement("canvas"),scale=Math.min(1,1800/Math.max(img.width,img.height));canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);canvas.toBlob(blob=>{if(!blob){alert("Compression failed");URL.revokeObjectURL(source);return}const url=URL.createObjectURL(blob),a=document.getElementById("imageDownload");a.href=url;a.download="nexora-compressed.jpg";a.textContent="Download compressed image";a.style.display="inline-block";a.style.color="#8dd9ff";document.getElementById("imageStats").textContent=`Original: ${(file.size/1024).toFixed(1)} KB | Compressed: ${(blob.size/1024).toFixed(1)} KB`;URL.revokeObjectURL(source)},"image/jpeg",.8)};img.onerror=()=>{URL.revokeObjectURL(source);alert("Could not read this image")};img.src=source}
+function handleRoute(){const key=location.hash.slice(1);if(toolData[key])showTool(key,false);else{page.classList.remove("active");homeHero.style.display="";homeSection.style.display=""}}
+window.addEventListener("popstate",handleRoute);window.addEventListener("hashchange",handleRoute);if(location.hash)handleRoute();
 </script>
 </body>
 </html>
